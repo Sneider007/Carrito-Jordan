@@ -6,7 +6,11 @@ import {
   Card,
   Typography,
   CardActionArea,
+  Button,
 } from "@mui/material";
+
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import FavoriteIcon from "@mui/icons-material/Favorite";
 
 export const Content = () => {
   const products = [
@@ -26,17 +30,17 @@ export const Content = () => {
         "https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/bebd2861-e25b-4c1e-8b91-a2a0b89ca46e/WMNS+AIR+JORDAN+4+RETRO.png",
     },
     {
-      title: "Producto 4",
+      title: "Jordan Franchise",
       image:
         "https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/d3f2f312-bfdf-46c8-a4b2-2f576bb27541/JORDAN+FRANCHISE+SLIDE+%28GS%29.png",
     },
-        {
-      title: "Producto 5",
+    {
+      title: "Jordan Spizike Low",
       image:
         "https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/eb06ab88-866e-47c3-957b-f7516af0b98a/JORDAN+SPIZIKE+LOW.png",
     },
-        {
-      title: "Producto 6",
+    {
+      title: "Tatum 4",
       image:
         "https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3e330306-79b2-47e6-8399-2c16d5fae041/JORDAN+TATUM+4.png",
     },
@@ -137,7 +141,7 @@ export const Content = () => {
                     />
                   </Box>
 
-                  {/* INFO - AHORA SÍ OCUPA TODO */}
+                  {/* INFO */}
                   <Box
                     sx={{
                       flex: 1,
@@ -165,6 +169,44 @@ export const Content = () => {
                     >
                       $220
                     </Typography>
+
+                    {/* BOTONES */}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        gap: 2,
+                        mt: 2,
+                      }}
+                    >
+                      <Button
+                        variant="contained"
+                        startIcon={<ShoppingCartIcon />}
+                        sx={{
+                          backgroundColor: "#9e9e9e",
+                          color: "white",
+                          "&:hover": {
+                            backgroundColor: "#757575",
+                          },
+                        }}
+                      >
+                        Comprar
+                      </Button>
+
+                      <Button
+                        variant="contained"
+                        startIcon={<FavoriteIcon />}
+                        sx={{
+                          backgroundColor: "#ff3d3d",
+                          color: "white",
+                          "&:hover": {
+                            backgroundColor: "#d32f2f",
+                          },
+                        }}
+                      >
+                        Favorito
+                      </Button>
+                    </Box>
+
                   </Box>
 
                 </CardActionArea>

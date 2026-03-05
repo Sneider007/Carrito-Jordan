@@ -102,7 +102,7 @@ export const Header = () => {
                 textDecoration: "none",
               }}
             >
-              Sistema Carrito
+              Jordan Quality Store
             </Typography>
           </Box>
 
