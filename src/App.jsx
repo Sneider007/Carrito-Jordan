@@ -1,35 +1,44 @@
-// import { useState } from "react";
-// import reactLogo from "./img/react.svg";
-// import viteLogo from "/img/vite.svg";
 import { HashRouter, Routes, Route } from "react-router-dom";
-//Componentes de layout
+
+// Layout
 import { Header } from "./features/layout/components/Header";
 import { Content } from "./features/layout/components/Content";
 import { Footer } from "./features/layout/components/Footer";
-//Componentes Auth
-import { Account } from "./features/auth/components/account";
+
+// Auth
+import { Account } from "./features/auth/components/Account";
 import { Favorites } from "./features/auth/components/Favorites";
 import { Purchases } from "./features/auth/components/Purchases";
-//Componentes de view
+
+// View
 import { Article } from "./features/view/components/Article";
 import { Offers } from "./features/view/components/Offers";
 
+// Contexts
+import { CartProvider } from "./features/view/hooks/CartContext";
+import { FavoritesProvider } from "./features/view/hooks/FavoritesContext";
+
 function App() {
   return (
-    <>
-      <HashRouter>
-        <Header></Header>
-        <Routes>
-          <Route path="/" element={<Content> </Content>}></Route>
-          <Route path="/article" element={<Article></Article>}></Route>
-          <Route path="/offers" element={<Offers></Offers>}></Route>
-          <Route path="/account" element={<Account></Account>}></Route>
-          <Route path="/favorites" element={<Favorites></Favorites>}></Route>
-          <Route path="/purchases" element={<Purchases></Purchases>}></Route>
-        </Routes>
-        <Footer></Footer>
-      </HashRouter>
-    </>
+    <CartProvider>
+      <FavoritesProvider>
+        <HashRouter>
+          <Header />
+
+          <Routes>
+            <Route path="/" element={<Content />} />
+            <Route path="/articles" element={<Article />} />
+            <Route path="/offers" element={<Offers />} />
+            <Route path="/myaccount" element={<Account />} />
+            <Route path="/myfavorites" element={<Favorites />} />
+            <Route path="/mybuys" element={<Purchases />} />
+            <Route path="/cart" element={<Purchases />} />
+          </Routes>
+
+          <Footer />
+        </HashRouter>
+      </FavoritesProvider>
+    </CartProvider>
   );
 }
 

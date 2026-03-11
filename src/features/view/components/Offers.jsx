@@ -23,8 +23,11 @@ export const Offers = () => {
       <UseCallbackExample />
       <UseMemoExample />
       <UseCustomHookExample />
+      <useOnlineStatus/>
 
-      <h1>{isOnline ? "✅ En línea" : "❌ Desconectado"}</h1>
+      <h1 style={{ color: isOnline ? "green" : "red", textAlign: "center", marginTop: "20px" }}>
+        {isOnline ? "✅ En línea" : "❌ Desconectado"}
+      </h1>
     </>
   );
 };

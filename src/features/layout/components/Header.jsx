@@ -1,172 +1,270 @@
 import * as React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 
 // ICONS
 import HomeIcon from "@mui/icons-material/Home";
 import ArticleIcon from "@mui/icons-material/Article";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import PersonIcon from "@mui/icons-material/Person";
-import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
 import FavoriteIcon from "@mui/icons-material/Favorite";
-import MenuIcon from "@mui/icons-material/Menu";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import SearchIcon from "@mui/icons-material/Search";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import MenuIcon from "@mui/icons-material/Menu";
 
 // MUI
 import {
-  AppBar,
-  Toolbar,
-  Button,
-  Box,
-  IconButton,
-  Menu,
-  MenuItem,
-  Typography,
-  TextField,
-  InputAdornment,
+AppBar,
+Toolbar,
+Button,
+Stack,
+Typography,
+Box,
+TextField,
+InputAdornment,
+Badge,
+IconButton,
+Drawer,
+List,
+ListItem,
+ListItemButton,
+ListItemIcon,
+ListItemText,
+useMediaQuery
 } from "@mui/material";
 
-import {red} from "@mui/material/colors";
-
-const colorPalet = {
-  primaryColor: red[700],
-};
+import { useTheme } from "@mui/material/styles";
+import { red } from "@mui/material/colors";
 
 export const Header = () => {
-  const [anchorElNav, setAnchorElNav] = React.useState(null);
-  const [query, setQuery] = React.useState("");
 
-  const handleOpenNavMenu = (event) => {
-    setAnchorElNav(event.currentTarget);
-  };
+const [cartCount, setCartCount] = React.useState(0);
+const [favoritesCount, setFavoritesCount] = React.useState(0);
+const [search, setSearch] = React.useState("");
+const [openMenu, setOpenMenu] = React.useState(false);
 
-  const handleCloseNavMenu = () => {
-    setAnchorElNav(null);
-  };
+const theme = useTheme();
+const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-  const navItems = [
-    { to: "/", label: "Inicio", icon: <HomeIcon /> },
-    { to: "/article", label: "Artículos", icon: <ArticleIcon /> },
-    { to: "/offers", label: "Ofertas", icon: <LocalOfferIcon /> },
-    { to: "/account", label: "Mi Cuenta", icon: <PersonIcon /> },
-    { to: "/purchases", label: "Mis Compras", icon: <ShoppingBagIcon /> },
-    { to: "/favorites", label: "Favoritos", icon: <FavoriteIcon /> },
-  ];
+React.useEffect(() => {
 
-  return (
-    <>
-      <AppBar position="fixed" sx={{ bgcolor: colorPalet.primaryColor }}>
-        <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
-          
-          {/* IZQUIERDA */}
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            
-            {/* MENU MOBILE */}
-            <Box sx={{ display: { xs: "flex", md: "none" } }}>
-              <IconButton
-                size="large"
-                color="inherit"
-                onClick={handleOpenNavMenu}
-              >
-                <MenuIcon />
-              </IconButton>
+const updateCounters = () => {
 
-              <Menu
-                anchorEl={anchorElNav}
-                open={Boolean(anchorElNav)}
-                onClose={handleCloseNavMenu}
-                anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
-                transformOrigin={{ vertical: "top", horizontal: "left" }}
-              >
-                {navItems.map((item) => (
-                  <MenuItem
-                    key={item.to}
-                    component={NavLink}
-                    to={item.to}
-                    onClick={handleCloseNavMenu}
-                  >
-                    {item.label}
-                  </MenuItem>
-                ))}
-              </Menu>
-            </Box>
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+const favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
 
-            {/* TITULO */}
-            <Typography
-              variant="h6"
-              component={NavLink}
-              to="/"
-              sx={{
-                fontWeight: "bold",
-                color: "inherit",
-                textDecoration: "none",
-              }}
-            >
-              Jordan Quality Store
-            </Typography>
-          </Box>
+setCartCount(cart.length);
+setFavoritesCount(favoritos.length);
 
-          {/* CENTRO - MENU DESKTOP */}
-          <Box
-            sx={{
-              display: { xs: "none", md: "flex" },
-              gap: 1,
-            }}
-          >
-            {navItems.map((item) => (
-              <Button
-                key={item.to}
-                color="inherit"
-                component={NavLink}
-                to={item.to}
-                startIcon={item.icon}
-                sx={{
-                  "&.active": {
-                    bgcolor: "rgba(255,255,255,0.15)",
-                  },
-                }}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </Box>
+};
 
-          {/* DERECHA */}
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-            <TextField
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              size="small"
-              placeholder="Buscar artículos..."
-              sx={{
-                display: { xs: "none", md: "flex" },
-                bgcolor: "white",
-                borderRadius: 1,
-                minWidth: 220,
-                "& .MuiOutlinedInput-root": { bgcolor: "white" },
-              }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon />
-                  </InputAdornment>
-                ),
-              }}
-            />
+updateCounters();
 
-            <IconButton
-              color="inherit"
-              component={NavLink}
-              to="/cart"
-            >
-              <ShoppingCartIcon />
-            </IconButton>
-          </Box>
-        </Toolbar>
-      </AppBar>
+window.addEventListener("cartUpdated", updateCounters);
+window.addEventListener("favoritesUpdated", updateCounters);
 
-      {/* Espaciador para que el AppBar no tape el contenido */}
-      <Toolbar />
-    </>
-  );
+return () => {
+window.removeEventListener("cartUpdated", updateCounters);
+window.removeEventListener("favoritesUpdated", updateCounters);
+};
+
+}, []);
+
+const handleSearch = () => {
+
+localStorage.setItem("search", search);
+window.dispatchEvent(new Event("searchUpdated"));
+
+};
+
+const navItems = [
+
+{ text: "Inicio", icon: <HomeIcon />, to: "/" },
+
+{ text: "Artículos", icon: <ArticleIcon />, to: "/articles" },
+
+{ text: "Ofertas", icon: <LocalOfferIcon />, to: "/offers" },
+
+{ text: "Mi Cuenta", icon: <PersonIcon />, to: "/myaccount" },
+
+{
+text: "Favoritos",
+icon: (
+<Badge badgeContent={favoritesCount} color="error">
+<FavoriteIcon />
+</Badge>
+),
+to: "/myfavorites"
+},
+
+{
+text: "Carrito",
+icon: (
+<Badge badgeContent={cartCount} color="error">
+<ShoppingCartIcon />
+</Badge>
+),
+to: "/cart"
+}
+
+];
+
+return (
+<>
+
+<AppBar position="fixed" sx={{ backgroundColor: red[700] }}>
+
+<Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
+
+{/* LOGO */}
+
+<Typography
+component={Link}
+to="/"
+sx={{
+textDecoration: "none",
+color: "white",
+fontWeight: "bold",
+fontSize: { xs: "1rem", md: "1.2rem" }
+}}
+>
+Jordan Quality Store
+</Typography>
+
+{/* MENU DESKTOP */}
+
+{!isMobile && (
+
+<Stack direction="row" spacing={1}>
+
+{navItems.map((item) => (
+
+<Button
+key={item.text}
+component={NavLink}
+to={item.to}
+startIcon={item.icon}
+sx={{
+color: "white",
+textTransform: "none",
+fontSize: "0.85rem",
+
+"&:hover": {
+backgroundColor: "rgba(255,255,255,0.15)"
+},
+
+"&.active": {
+backgroundColor: "rgba(255,255,255,0.15)"
+}
+}}
+>
+{item.text}
+</Button>
+
+))}
+
+</Stack>
+
+)}
+
+{/* BUSCADOR */}
+
+<Box
+component="form"
+onSubmit={(e) => {
+e.preventDefault();
+handleSearch();
+}}
+sx={{
+display: { xs: "none", md: "flex" },
+alignItems: "center",
+backgroundColor: "white",
+borderRadius: 3,
+px: 2,
+py: 0.5
+}}
+>
+
+<TextField
+size="small"
+variant="standard"
+placeholder="Buscar..."
+value={search}
+onChange={(e) => setSearch(e.target.value)}
+InputProps={{
+disableUnderline: true,
+startAdornment: (
+<InputAdornment position="start">
+<SearchIcon />
+</InputAdornment>
+)
+}}
+/>
+
+</Box>
+
+{/* MENU MOBILE */}
+
+{isMobile && (
+
+<IconButton
+color="inherit"
+onClick={() => setOpenMenu(true)}
+>
+
+<MenuIcon />
+
+</IconButton>
+
+)}
+
+</Toolbar>
+
+</AppBar>
+
+{/* DRAWER MOBILE */}
+
+<Drawer
+anchor="left"
+open={openMenu}
+onClose={() => setOpenMenu(false)}
+>
+
+<Box sx={{ width: 250 }}>
+
+<List>
+
+{navItems.map((item) => (
+
+<ListItem key={item.text} disablePadding>
+
+<ListItemButton
+component={NavLink}
+to={item.to}
+onClick={() => setOpenMenu(false)}
+>
+
+<ListItemIcon>
+
+{item.icon}
+
+</ListItemIcon>
+
+<ListItemText primary={item.text} />
+
+</ListItemButton>
+
+</ListItem>
+
+))}
+
+</List>
+
+</Box>
+
+</Drawer>
+
+<Toolbar />
+
+</>
+);
 };
